@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Recompensas | Universo Carmesim</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="eyebrow">Universo Carmesim</div>
+      <h1>Livro de Recompensas</h1>
+      <p>Registre as participações nas grades semanais e acompanhe automaticamente as obras extras conquistadas por membros e administradores.</p>
+    </header>
+
+    <section class="rules" aria-label="Regras de recompensa">
+      <div class="rule"><strong>1 obra extra a cada 5</strong><span>Grades semanais em que a pessoa participou como membro.</span></div>
+      <div class="rule"><strong>1 obra extra a cada 7</strong><span>Grades semanais que a pessoa administrou como ADM.</span></div>
+    </section>
+
+    <section class="stats" aria-label="Resumo geral">
+      <div class="stat"><span>Pessoas registradas</span><strong id="peopleCount">0</strong></div>
+      <div class="stat"><span>Grades registradas</span><strong id="recordCount">0</strong></div>
+      <div class="stat"><span>Obras extras conquistadas</span><strong id="rewardCount">0</strong></div>
+    </section>
+
+    <section class="panel">
+      <h2>Adicionar participação</h2>
+      <form id="entryForm">
+        <div class="form-grid">
+          <div class="wide">
+            <label for="personName">Nome do membro / ADM</label>
+            <input id="personName" name="personName" type="text" maxlength="70" placeholder="Ex.: Maria Silva" required>
+          </div>
+          <div>
+            <label for="personType">Categoria</label>
+            <select id="personType" name="personType">
+              <option value="membro">Membro</option>
+              <option value="adm">ADM</option>
+            </select>
+          </div>
+          <div>
+            <label for="sundayDate">Domingo da semana</label>
+            <input id="sundayDate" name="sundayDate" type="date" required>
+          </div>
+          <div>
+            <button type="submit">Registrar</button>
+          </div>
+        </div>
+        <div class="week-preview" id="weekPreview">Selecione o domingo para visualizar a semana.</div>
+        <div class="toast" id="toast" role="status"></div>
+      </form>
+      <p class="note">O registro representa uma participação daquela pessoa naquela grade semanal. Para evitar contagem duplicada, o sistema não permite registrar a mesma pessoa duas vezes na mesma semana e categoria.</p>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <h2>Progresso por pessoa</h2>
+        <input id="searchPeople" type="search" placeholder="Buscar pessoa...">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nome</th><th>Categoria</th><th>Grades</th><th>Progresso</th><th>Obras extras</th></tr></thead>
+          <tbody id="summaryBody"></tbody>
+        </table>
+        <div class="empty" id="summaryEmpty">Ainda não há participações registradas.</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <h2>Histórico de registros</h2>
+        <button class="secondary" id="exportButton" type="button">Exportar backup (.json)</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nome</th><th>Categoria</th><th>Semana</th><th>Período</th><th></th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+        <div class="empty" id="historyEmpty">O histórico aparecerá aqui.</div>
+      </div>
+      <p class="note">Os dados ficam salvos neste navegador e neste dispositivo. Use “Exportar backup” periodicamente para guardar uma cópia. Limpar os dados do navegador pode apagar os registros.</p>
+    </section>
+  </main>
+  <script src="./js/script.js" type="module"></script>
+</body>
+</html>
